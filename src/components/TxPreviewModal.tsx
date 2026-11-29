@@ -1,4 +1,5 @@
-import { useEffect, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
+import { createPortal } from 'react-dom';
 import type { BalanceDiff } from '@blue-stellar/core';
 
 export interface BlueTxPreviewModalProps {
@@ -22,6 +23,12 @@ export function BlueTxPreviewModal({
   isPending = false,
   title = 'Review Transaction',
 }: BlueTxPreviewModalProps): ReactElement | null {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -31,9 +38,9 @@ export function BlueTxPreviewModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose, isPending]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       className="blue-modal-backdrop"
       onClick={() => !isPending && onClose()}
@@ -149,6 +156,7 @@ export function BlueTxPreviewModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

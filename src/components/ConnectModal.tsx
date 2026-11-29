@@ -1,4 +1,5 @@
-import { useEffect, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
+import { createPortal } from 'react-dom';
 import { useBlue, useAccount, useConnect } from '@blue-stellar/react';
 import { getThemeStyle, type BlueConnectTheme } from '../theme.js';
 
@@ -15,9 +16,14 @@ export function BlueConnectModal({
   title = 'Connect to Stellar',
   theme,
 }: BlueConnectModalProps): ReactElement | null {
+  const [mounted, setMounted] = useState(false);
   const { connectors } = useBlue();
   const { isConnected } = useAccount();
   const { connectAsync, isPending } = useConnect();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Close modal when connection succeeds
   useEffect(() => {
@@ -36,7 +42,7 @@ export function BlueConnectModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted || typeof document === 'undefined') return null;
 
   const passkeyConnector = connectors.find((c) => c.type === 'passkey');
   const extensionConnectors = connectors.filter((c) => c.type !== 'passkey');
@@ -50,7 +56,7 @@ export function BlueConnectModal({
     }
   };
 
-  return (
+  return createPortal(
     <div
       className="blue-modal-backdrop"
       style={getThemeStyle(theme)}
@@ -133,6 +139,7 @@ export function BlueConnectModal({
           ))}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
