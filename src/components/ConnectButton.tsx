@@ -1,6 +1,7 @@
 import { useState, type ReactElement, type CSSProperties, type ReactNode } from 'react';
-import { useAccount, useDisconnect } from '@blue-stellar/react';
+import { useAccount } from '@blue-stellar/react';
 import { BlueConnectModal } from './ConnectModal.js';
+import { BlueAccountModal } from './AccountModal.js';
 import { getThemeStyle, type BlueConnectTheme } from '../theme.js';
 
 export interface BlueConnectButtonProps {
@@ -22,8 +23,8 @@ export function BlueConnectButton({
   icon,
 }: BlueConnectButtonProps): ReactElement {
   const [modalOpen, setModalOpen] = useState(false);
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
   const { address, isConnected, accountType } = useAccount();
-  const { disconnect } = useDisconnect();
 
   const combinedStyle = { ...getThemeStyle(theme), ...style };
 
@@ -46,12 +47,13 @@ export function BlueConnectButton({
   const truncated = `${address.slice(0, 4)}...${address.slice(-4)}`;
 
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+    <>
       <button
+        type="button"
         className={`blue-btn blue-btn-outline ${className}`}
         style={combinedStyle}
-        onClick={() => disconnect()}
-        title="Click to disconnect"
+        onClick={() => setAccountModalOpen(true)}
+        title="View wallet details"
       >
         <span
           style={{
@@ -69,6 +71,12 @@ export function BlueConnectButton({
           </span>
         )}
       </button>
-    </div>
+
+      <BlueAccountModal
+        isOpen={accountModalOpen}
+        onClose={() => setAccountModalOpen(false)}
+        theme={theme}
+      />
+    </>
   );
 }
