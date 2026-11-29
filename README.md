@@ -1,0 +1,54 @@
+# @blue-stellar/ui
+
+Zero-config, accessible UI components for Stellar and Soroban applications built on `@blue-stellar/react` and `@blue-stellar/core`.
+
+## Features
+
+- **Two-tier Connect Modal**: Primary WebAuthn passkey CTA (FaceID / TouchID) with collapsible extension wallet fallback.
+- **Connect Button**: Drop-in status button with address truncation and modal controls.
+- **Transaction Preview Modal**: Balance changes display, simulation diffs, and fee sponsorship indicator.
+- **Themeable & Accessible**: Built-in CSS custom properties with light and dark mode support, keyboard navigation, and focus management.
+
+## Installation
+
+```bash
+pnpm add @blue-stellar/ui @blue-stellar/react @blue-stellar/core @tanstack/react-query
+```
+
+Import default styles in your application entry point:
+
+```tsx
+import '@blue-stellar/ui/styles.css';
+```
+
+## Quick Start
+
+```tsx
+import { BlueConnectButton, BlueConnectModal } from '@blue-stellar/ui';
+import '@blue-stellar/ui/styles.css';
+
+export function Header() {
+  return (
+    <header>
+      <BlueConnectButton />
+    </header>
+  );
+}
+```
+
+## Customization
+
+The components use CSS custom properties that you can override:
+
+```css
+:root {
+  --blue-primary: #0070f3;
+  --blue-primary-hover: #0060df;
+  --blue-bg: #ffffff;
+  --blue-surface: #f4f5f7;
+  --blue-text: #0f172a;
+  --blue-text-muted: #64748b;
+  --blue-border: #e2e8f0;
+  --blue-radius: 12px;
+}
+```

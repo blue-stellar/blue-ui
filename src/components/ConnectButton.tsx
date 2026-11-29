@@ -1,0 +1,60 @@
+import { useState, type ReactElement } from 'react';
+import { useAccount, useDisconnect } from '@blue-stellar/react';
+import { BlueConnectModal } from './ConnectModal.js';
+
+export interface BlueConnectButtonProps {
+  label?: string;
+  className?: string;
+  showBalance?: boolean;
+}
+
+export function BlueConnectButton({
+  label = 'Connect Wallet',
+  className = '',
+}: BlueConnectButtonProps): ReactElement {
+  const [modalOpen, setModalOpen] = useState(false);
+  const { address, isConnected, accountType } = useAccount();
+  const { disconnect } = useDisconnect();
+
+  if (!isConnected || !address) {
+    return (
+      <>
+        <button
+          className={`blue-btn blue-btn-primary ${className}`}
+          onClick={() => setModalOpen(true)}
+        >
+          {label}
+        </button>
+        <BlueConnectModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+      </>
+    );
+  }
+
+  const truncated = `${address.slice(0, 4)}...${address.slice(-4)}`;
+
+  return (
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+      <button
+        className={`blue-btn blue-btn-outline ${className}`}
+        onClick={() => disconnect()}
+        title="Click to disconnect"
+      >
+        <span
+          style={{
+            display: 'inline-block',
+            width: 8,
+            height: 8,
+            borderRadius: '50%',
+            backgroundColor: '#10b981',
+          }}
+        />
+        <span>{truncated}</span>
+        {accountType === 'smart-passkey' && (
+          <span style={{ fontSize: 11, backgroundColor: 'var(--blue-card-bg)', padding: '2px 6px', borderRadius: 4 }}>
+            Passkey
+          </span>
+        )}
+      </button>
+    </div>
+  );
+}

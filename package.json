@@ -1,0 +1,73 @@
+{
+  "name": "@blue-stellar/ui",
+  "version": "0.1.0",
+  "description": "Prebuilt, accessible, CSS-variable themed ConnectModal and TxPreviewModal for Stellar & Soroban dApps",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && cp src/styles.css dist/styles.css",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "ui",
+    "modal",
+    "connect-button",
+    "passkey",
+    "blue-stellar",
+    "react"
+  ],
+  "author": "Blue Stellar Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blue-stellar/blue-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blue-stellar/blue-ui/issues"
+  },
+  "homepage": "https://github.com/blue-stellar/blue-ui#readme",
+  "peerDependencies": {
+    "@blue-stellar/core": ">=0.1.0",
+    "@blue-stellar/react": ">=0.1.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@blue-stellar/core": "file:../blue-core",
+    "@blue-stellar/react": "file:../blue-react"
+  },
+  "devDependencies": {
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@tanstack/react-query": "^5.62.7",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "jsdom": "^31.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

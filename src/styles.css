@@ -1,0 +1,95 @@
+:root {
+  --blue-primary: #2563eb;
+  --blue-primary-hover: #1d4ed8;
+  --blue-bg: #ffffff;
+  --blue-card-bg: #f8fafc;
+  --blue-text: #0f172a;
+  --blue-text-muted: #64748b;
+  --blue-border: #e2e8f0;
+  --blue-radius: 12px;
+  --blue-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --blue-sponsor-bg: #ecfdf5;
+  --blue-sponsor-text: #059669;
+}
+
+[data-theme='dark'],
+.dark {
+  --blue-primary: #3b82f6;
+  --blue-primary-hover: #2563eb;
+  --blue-bg: #0b0f19;
+  --blue-card-bg: #151b2b;
+  --blue-text: #f8fafc;
+  --blue-text-muted: #94a3b8;
+  --blue-border: #1e293b;
+  --blue-sponsor-bg: #064e3b;
+  --blue-sponsor-text: #34d399;
+}
+
+.blue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--blue-font);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--blue-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.blue-btn-primary {
+  background-color: var(--blue-primary);
+  color: #ffffff;
+}
+
+.blue-btn-primary:hover {
+  background-color: var(--blue-primary-hover);
+}
+
+.blue-btn-outline {
+  background-color: transparent;
+  border-color: var(--blue-border);
+  color: var(--blue-text);
+}
+
+.blue-btn-outline:hover {
+  background-color: var(--blue-card-bg);
+}
+
+.blue-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.blue-modal-content {
+  background-color: var(--blue-bg);
+  color: var(--blue-text);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--blue-radius);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  font-family: var(--blue-font);
+}
+
+.blue-badge-sponsor {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--blue-sponsor-bg);
+  color: var(--blue-sponsor-text);
+}
