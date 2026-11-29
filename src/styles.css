@@ -80,10 +80,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 99999;
+  z-index: 990;
   padding: 16px;
   box-sizing: border-box;
   margin: 0;
+}
+
+/* External wallet modal priority */
+.fixed.z-\[999\],
+[class*="swk-"],
+div:has(> [class*="swk-"]) {
+  z-index: 100000 !important;
 }
 
 .blue-modal-content {

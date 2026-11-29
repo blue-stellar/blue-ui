@@ -49,6 +49,10 @@ export function BlueConnectModal({
 
   const handleConnect = async (connectorId: string) => {
     try {
+      // Dismiss Blue modal immediately for external wallets so their modal is not blocked
+      if (connectorId !== 'passkey') {
+        onClose();
+      }
       await connectAsync(connectorId);
       onClose();
     } catch (err) {
