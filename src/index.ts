@@ -3,3 +3,4 @@
 export * from './components/ConnectModal.js';
 export * from './components/ConnectButton.js';
 export * from './components/TxPreviewModal.js';
+export * from './theme.js';

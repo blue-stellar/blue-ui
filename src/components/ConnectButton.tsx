@@ -1,16 +1,21 @@
 import { useState, type ReactElement } from 'react';
 import { useAccount, useDisconnect } from '@blue-stellar/react';
 import { BlueConnectModal } from './ConnectModal.js';
+import { getThemeStyle, type BlueConnectTheme } from '../theme.js';
 
 export interface BlueConnectButtonProps {
   label?: string;
   className?: string;
   showBalance?: boolean;
+  modalTitle?: string;
+  theme?: BlueConnectTheme;
 }
 
 export function BlueConnectButton({
   label = 'Connect Wallet',
   className = '',
+  modalTitle,
+  theme,
 }: BlueConnectButtonProps): ReactElement {
   const [modalOpen, setModalOpen] = useState(false);
   const { address, isConnected, accountType } = useAccount();
@@ -21,11 +26,12 @@ export function BlueConnectButton({
       <>
         <button
           className={`blue-btn blue-btn-primary ${className}`}
+          style={getThemeStyle(theme)}
           onClick={() => setModalOpen(true)}
         >
           {label}
         </button>
-        <BlueConnectModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+        <BlueConnectModal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={modalTitle} theme={theme} />
       </>
     );
   }
@@ -36,6 +42,7 @@ export function BlueConnectButton({
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
       <button
         className={`blue-btn blue-btn-outline ${className}`}
+        style={getThemeStyle(theme)}
         onClick={() => disconnect()}
         title="Click to disconnect"
       >

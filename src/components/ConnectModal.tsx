@@ -1,16 +1,19 @@
 import { useEffect, type ReactElement } from 'react';
 import { useBlue, useAccount, useConnect } from '@blue-stellar/react';
+import { getThemeStyle, type BlueConnectTheme } from '../theme.js';
 
 export interface BlueConnectModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
+  theme?: BlueConnectTheme;
 }
 
 export function BlueConnectModal({
   isOpen,
   onClose,
   title = 'Connect to Stellar',
+  theme,
 }: BlueConnectModalProps): ReactElement | null {
   const { connectors } = useBlue();
   const { isConnected } = useAccount();
@@ -50,6 +53,7 @@ export function BlueConnectModal({
   return (
     <div
       className="blue-modal-backdrop"
+      style={getThemeStyle(theme)}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -58,7 +62,7 @@ export function BlueConnectModal({
       <div
         className="blue-modal-content"
         onClick={(e) => e.stopPropagation()}
-        style={{ position: 'relative' }}
+        style={{ ...getThemeStyle(theme), position: 'relative' }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
           <h2 id="blue-modal-title" style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>
