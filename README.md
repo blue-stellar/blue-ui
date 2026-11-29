@@ -1,5 +1,7 @@
 # @blue-stellar/ui
 
+> **Live Demo**: [https://blue.izuaba.xyz/](https://blue.izuaba.xyz/)
+
 Zero-config, accessible UI components for Stellar and Soroban applications built on `@blue-stellar/react` and `@blue-stellar/core`.
 
 ## Features
