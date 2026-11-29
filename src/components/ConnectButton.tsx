@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useState, type ReactElement, type CSSProperties, type ReactNode } from 'react';
 import { useAccount, useDisconnect } from '@blue-stellar/react';
 import { BlueConnectModal } from './ConnectModal.js';
 import { getThemeStyle, type BlueConnectTheme } from '../theme.js';
@@ -9,6 +9,8 @@ export interface BlueConnectButtonProps {
   showBalance?: boolean;
   modalTitle?: string;
   theme?: BlueConnectTheme;
+  style?: CSSProperties;
+  icon?: ReactNode;
 }
 
 export function BlueConnectButton({
@@ -16,20 +18,25 @@ export function BlueConnectButton({
   className = '',
   modalTitle,
   theme,
+  style,
+  icon,
 }: BlueConnectButtonProps): ReactElement {
   const [modalOpen, setModalOpen] = useState(false);
   const { address, isConnected, accountType } = useAccount();
   const { disconnect } = useDisconnect();
+
+  const combinedStyle = { ...getThemeStyle(theme), ...style };
 
   if (!isConnected || !address) {
     return (
       <>
         <button
           className={`blue-btn blue-btn-primary ${className}`}
-          style={getThemeStyle(theme)}
+          style={combinedStyle}
           onClick={() => setModalOpen(true)}
         >
-          {label}
+          {icon && <span className="blue-btn-icon">{icon}</span>}
+          <span>{label}</span>
         </button>
         <BlueConnectModal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={modalTitle} theme={theme} />
       </>
@@ -42,7 +49,7 @@ export function BlueConnectButton({
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
       <button
         className={`blue-btn blue-btn-outline ${className}`}
-        style={getThemeStyle(theme)}
+        style={combinedStyle}
         onClick={() => disconnect()}
         title="Click to disconnect"
       >

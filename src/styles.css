@@ -32,12 +32,19 @@
   gap: 8px;
   font-family: var(--blue-font);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: var(--blue-font-weight, 600);
+  letter-spacing: var(--blue-letter-spacing, normal);
+  text-transform: var(--blue-text-transform, none);
   padding: 10px 18px;
   border-radius: var(--blue-radius);
-  border: 1px solid transparent;
+  border: var(--blue-border-width, 1px) solid var(--blue-border, transparent);
+  box-shadow: var(--blue-shadow, none);
   cursor: pointer;
   transition: all 0.15s ease-in-out;
+}
+
+.blue-btn:active {
+  transform: translate(1px, 1px);
 }
 
 .blue-btn-primary {
