@@ -57,8 +57,8 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
-    "@blue-stellar/core": "file:../blue-core",
-    "@blue-stellar/react": "file:../blue-react"
+    "@blue-stellar/core": "^0.1.0",
+    "@blue-stellar/react": "^0.1.0"
   },
   "devDependencies": {
     "@stellar/stellar-sdk": "^17.4.0",
