@@ -1,0 +1,79 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'npm tag (e.g. latest, beta)'
+        required: true
+        default: 'latest'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout blue-core
+        uses: actions/checkout@v4
+        with:
+          repository: blue-stellar/blue-core
+          path: blue-core
+
+      - name: Checkout blue-react
+        uses: actions/checkout@v4
+        with:
+          repository: blue-stellar/blue-react
+          path: blue-react
+
+      - name: Checkout blue-ui
+        uses: actions/checkout@v4
+        with:
+          path: blue-ui
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.18.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Build dependencies
+        run: |
+          cd blue-core
+          pnpm install --frozen-lockfile=false
+          pnpm build
+          cd ../blue-react
+          pnpm install --frozen-lockfile=false
+          pnpm build
+
+      - name: Test and build blue-ui
+        run: |
+          cd blue-ui
+          pnpm install --frozen-lockfile=false
+          pnpm typecheck
+          pnpm test
+          pnpm build
+
+      - name: Prepare package.json for publishing
+        run: |
+          cd blue-ui
+          sed -i 's|"file:../blue-core"|"^0.1.0"|g' package.json
+          sed -i 's|"file:../blue-react"|"^0.1.0"|g' package.json
+
+      - name: Publish to npm
+        run: |
+          cd blue-ui
+          pnpm publish --access public --no-git-checks --tag ${{ github.event.inputs.tag || 'latest' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
