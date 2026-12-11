@@ -99,3 +99,39 @@ describe('Blue UI Components', () => {
     expect(onConfirm).toHaveBeenCalled();
   });
 });
+
+describe('BlueConnectModal passkey errors', () => {
+  class RejectingPasskey extends MockConnector {
+    override readonly type = 'passkey' as const;
+  }
+
+  it('shows why a passkey connection failed instead of failing silently', async () => {
+    const client = new BlueClient({
+      rpcUrl: 'https://soroban-testnet.stellar.org',
+      connectors: [new RejectingPasskey({ id: 'my-passkey', shouldRejectConnect: true })],
+    });
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+    const onClose = vi.fn();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <BlueProvider client={client} autoConnect={false}>
+          <BlueConnectModal isOpen={true} onClose={onClose} />
+        </BlueProvider>
+      </QueryClientProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /continue with passkey/i }));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toMatch(/rejected/i);
+    // Passkey connectors keep the modal open so the error is visible.
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('maps known passkey errors to plain language', async () => {
+    const { describeConnectError } = await import('../src/components/ConnectModal.js');
+    expect(describeConnectError(Object.assign(new Error('x'), { code: 'PASSKEY_NOT_CONFIGURED' }))).toMatch(/aren’t set up/);
+    expect(describeConnectError(new Error('NotAllowedError: The operation either timed out or was not allowed.'))).toMatch(/cancelled or timed out/);
+  });
+});
