@@ -1,6 +1,6 @@
 {
   "name": "@blue-stellar/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Prebuilt, accessible, CSS-variable themed ConnectModal and TxPreviewModal for Stellar & Soroban dApps",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -57,8 +57,8 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
-    "@blue-stellar/core": "^0.1.0",
-    "@blue-stellar/react": "^0.1.0"
+    "@blue-stellar/core": "^0.2.0",
+    "@blue-stellar/react": "^0.2.0"
   },
   "devDependencies": {
     "@stellar/stellar-sdk": "^17.4.0",
