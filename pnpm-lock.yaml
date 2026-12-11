@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@blue-stellar/core':
-        specifier: ^0.1.0
-        version: 0.1.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76)
+        specifier: ^0.2.0
+        version: 0.2.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76)
       '@blue-stellar/react':
-        specifier: ^0.1.0
-        version: 0.1.0(@blue-stellar/core@0.1.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76))(@stellar/stellar-sdk@17.4.0(debug@4.4.3))(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.2.0
+        version: 0.2.0(@blue-stellar/core@0.2.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76))(@stellar/stellar-sdk@17.4.0(debug@4.4.3))(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@stellar/stellar-sdk':
         specifier: ^17.4.0
@@ -75,11 +75,11 @@ packages:
   '@base-org/account@2.4.0':
     resolution: {integrity: sha512-A4Umpi8B9/pqR78D1Yoze4xHyQaujioVRqqO3d6xuDFw9VRtjg6tK3bPlwE0aW+nVH/ntllCpPa2PbI8Rnjcug==}
 
-  '@blue-stellar/core@0.1.0':
-    resolution: {integrity: sha512-XLQnMir0D+874kJX0KyFE+XAqCkdTWQAyAZ1Hx1wGq4n1sAiGht8gklDZIKa9ivc2lVQTiJTXqg7sRI389L6mg==}
+  '@blue-stellar/core@0.2.0':
+    resolution: {integrity: sha512-k2i37CryGMKYwH8lRTCwqPV3wAzav5O4a0BkllsCa+O7smsXp1XF2ASUiRuDq8Gz/3OsIWEYfnTsxR/FGJ0ltw==}
 
-  '@blue-stellar/react@0.1.0':
-    resolution: {integrity: sha512-RMgmbCnkKSvtPBm8oUJP/+GAq6fJthFLXdMsZMemoCnLjCFShUXPlB5bUS2z66y0iJtSMtxZEwly4kw4XcrYGw==}
+  '@blue-stellar/react@0.2.0':
+    resolution: {integrity: sha512-kG/JxoIntGaM5ABj8eaqIPpEBwAiZM2arW1obWy22f6j5TsGvA734CyScoD6f291sVl2ovxmPeRZSRDPr81sig==}
     peerDependencies:
       '@blue-stellar/core': '>=0.1.0'
       '@stellar/stellar-sdk': '>=13.0.0'
@@ -3016,7 +3016,7 @@ snapshots:
       - zod
     optional: true
 
-  '@blue-stellar/core@0.1.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76)':
+  '@blue-stellar/core@0.2.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76)':
     dependencies:
       '@creit.tech/stellar-wallets-kit': 2.8.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76)
       '@stellar/stellar-sdk': 17.4.0(debug@4.4.3)
@@ -3061,9 +3061,9 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@blue-stellar/react@0.1.0(@blue-stellar/core@0.1.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76))(@stellar/stellar-sdk@17.4.0(debug@4.4.3))(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@blue-stellar/react@0.2.0(@blue-stellar/core@0.2.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76))(@stellar/stellar-sdk@17.4.0(debug@4.4.3))(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@blue-stellar/core': 0.1.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76)
+      '@blue-stellar/core': 0.2.0(@types/react@19.3.3)(bufferutil@4.2.0)(debug@4.4.3)(near-api-js@5.1.1)(react@19.3.1)(tslib@2.9.1)(typescript@5.9.3)(utf-8-validate@6.1.0)(zod@3.25.76)
       '@stellar/stellar-sdk': 17.4.0(debug@4.4.3)
       '@tanstack/react-query': 5.108.4(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
