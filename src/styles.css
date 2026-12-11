@@ -49,7 +49,7 @@
 
 .blue-btn-primary {
   background-color: var(--blue-primary);
-  color: #ffffff;
+  color: var(--blue-accent-foreground, #ffffff);
 }
 
 .blue-btn-primary:hover {
