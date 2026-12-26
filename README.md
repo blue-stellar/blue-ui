@@ -27,6 +27,8 @@ Zero-config, accessible, CSS-variable-themed React UI components for **Stellar**
 | **`BlueAccountModal`** | Connected account overview showing full `G...` or `C...` Stellar address, one-click copy, account type badge, Stellar Expert explorer link, and disconnect action. |
 | **`BlueTxPreviewModal`** | Human-readable Soroban & classic transaction confirmation modal showing simulated balance diffs and CAP-0015 zero-gas fee sponsorship badges. |
 
+When `BlueConnectModal` or `BlueAccountModal` opens, focus moves to the Close button. Tab and Shift+Tab cycle through the dialog controls. Escape dismisses the dialog, and closing it returns focus to the previous element if it is still present.
+
 ---
 
 ## Installation
