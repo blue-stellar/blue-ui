@@ -48,6 +48,37 @@ describe('Blue UI Components', () => {
     expect(screen.getByText(/continue with passkey/i)).toBeDefined();
   });
 
+  it.each(['connect', 'account'])('keeps keyboard focus in the %s modal until Escape', async (modal) => {
+    render(<BlueConnectButton />, { wrapper: createWrapper() });
+
+    let trigger = screen.getByRole('button', { name: 'Connect Wallet' });
+    if (modal === 'account') {
+      fireEvent.click(trigger);
+      fireEvent.click(screen.getByText('Freighter'));
+      trigger = await screen.findByTitle('View wallet details');
+    }
+
+    trigger.focus();
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole('dialog', {
+      name: modal === 'connect' ? 'Connect to Stellar' : 'Connected Account',
+    });
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    const first = screen.getByLabelText('Close');
+    const last = screen.getByRole('button', { name: modal === 'connect' ? /Freighter/ : 'Disconnect' });
+    expect(document.activeElement).toBe(first);
+
+    expect(fireEvent.keyDown(first, { key: 'Tab' })).toBe(true);
+    expect(fireEvent.keyDown(first, { key: 'Tab', shiftKey: true })).toBe(false);
+    expect(document.activeElement).toBe(last);
+    expect(fireEvent.keyDown(last, { key: 'Tab' })).toBe(false);
+    expect(document.activeElement).toBe(first);
+
+    fireEvent.keyDown(first, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it('renders BlueConnectModal with two-tier layout', () => {
     const Wrapper = createWrapper();
     const onClose = vi.fn();

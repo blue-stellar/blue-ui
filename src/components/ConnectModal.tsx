@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
 import { useBlue, useAccount, useConnect } from '@blue-stellar/react';
+import { useModalFocus } from './useModalFocus.js';
 import { getThemeStyle, type BlueConnectTheme } from '../theme.js';
 
 export interface BlueConnectModalProps {
@@ -38,15 +39,7 @@ export function BlueConnectModal({
     }
   }, [isConnected, isOpen, onClose]);
 
-  // Handle ESC key press
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const dialogRef = useModalFocus(isOpen && mounted, onClose);
 
   if (!isOpen || !mounted || typeof document === 'undefined') return null;
 
@@ -75,6 +68,7 @@ export function BlueConnectModal({
       className="blue-modal-backdrop"
       style={getThemeStyle(theme)}
       onClick={onClose}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="blue-modal-title"
